@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Input Kecamatan</title>
+</head>
+<body>
+<h2>Form Input Kecamatan</h2>
+<form action="input.php" method="post" onsubmit="return validateForm()">
+<label>Kecamatan:</label><br>
+<input type="text" name="kecamatan"><br>
+<label>Longitude:</label><br>
+<input type="text" name="longitude"><br>
+<label>Latitude:</label><br>
+<input type="text" name="latitude"><br>
+<label>Luas:</label><br>
+<input type="text" name="luas"><br>
+<label>Jumlah Penduduk:</label><br>
+<input type="text" name="jumlah_penduduk"><br><br>
+<input type="submit" value="Submit">
+</form>
+<script>
+function validateForm(){
+    let luas = document.getElementsByName("luas")[0].value;
+    if(isNaN(luas) || luas<1){ alert("Data luas harus angka positif!"); return false; }
+    return true;
+}
+</script>
+</body>
+</html>
